@@ -3,15 +3,16 @@ import {createContext,useState,useEffect,useContext,type ReactNode} from "react"
 import {useRouter} from "next/navigation";
 import {QuestLink as Link} from "@/components/ui/QuestNavigation";
 import LoadNotice from "./LoadNotice";
-import {loadCampaign,type Campaign} from "@/data/campaign";
+import {loadCampaign,templates,type Campaign} from "@/data/campaign";
 import {begin,project,restore,saveKey,sessionFor,solve,type Progress} from "@/engine/local-game";
 import type {Session,Game,Completion} from "./visitor";
 import "./game.css";
 type Visitor={game:Game;session:Session|null;progress:Progress|null;doc:Campaign;base:string;start:(role:string)=>void;submit:(key:string,a:string[])=>Completion;note:(key:string,option:string)=>void;visit:(key:string)=>void;reset:()=>void};
 const Context=createContext<Visitor|null>(null);
 export function useVisitor(){const v=useContext(Context);if(!v)throw Error("缺少游戏上下文");return v;}
-export default function VisitorProvider({gameId,children}:{gameId:string;children:ReactNode}){
- const [doc,setDoc]=useState<Campaign|null>(null),[progress,setProgress]=useState<Progress|null>(null),[error,setError]=useState(""),[attempt,setAttempt]=useState(0);
+export default function VisitorProvider({gameId,prerenderEntrance=false,children}:{gameId:string;prerenderEntrance?:boolean;children:ReactNode}){
+ // Only the public landing page can render before the browser's save has been read.
+ const [doc,setDoc]=useState<Campaign|null>(prerenderEntrance && gameId==="demo" ? templates.demo : null),[progress,setProgress]=useState<Progress|null>(null),[error,setError]=useState(""),[attempt,setAttempt]=useState(0);
  const router=useRouter();
  const key=saveKey(gameId),base="/play/"+gameId;
  useEffect(()=>{function read(){try{const d=loadCampaign(gameId);setDoc(d);setProgress(restore(d,localStorage.getItem(key)));setError("");}catch{setError("本地剧本或存档无法读取，可能来自不同版本。");}}
