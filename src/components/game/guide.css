@@ -1,0 +1,44 @@
+.qq-dialog:has(.scenic-picker) {width:min(580px,calc(100% - 32px))}
+.scenic-picker {display:flex;flex-wrap:wrap;gap:6px;margin-block:4px 18px}
+.scenic-picker button,.scenic-answers button {
+  min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--bg-secondary);color:var(--text);font:inherit;text-align:left;line-height:1.5;
+}
+.scenic-picker button {font-size:14px}
+.scenic-picker button:hover,.scenic-answers button:hover {border-color:var(--green)}
+.scenic-picker button[aria-pressed=true],.scenic-answers button[aria-pressed=true] {
+  border-color:var(--gold);background:var(--panel);color:var(--gold);
+}
+.scenic-reading {min-width:0;color:var(--text);overflow-wrap:anywhere}
+.scenic-introduction {margin:8px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.scenic-introduction :is(h2,h3) {display:flex;align-items:center;gap:8px;margin:0 0 6px;color:var(--text);font:500 22px/1.4 var(--font-serif);letter-spacing:.04em}
+.scenic-introduction svg {flex:none;color:var(--green)}
+.scenic-introduction p {margin:0;color:var(--text);font:400 15px/1.75 var(--font-sans)}
+.scenic-reading h3 {margin:0 0 8px;font:500 22px/1.4 var(--font-serif)}
+.scenic-reading p {margin:0 0 8px;font:400 15px/1.8 var(--font-sans);color:var(--text)}
+.scenic-compact {padding:12px 0;margin-block:12px;border-block:1px solid var(--line)}
+.scenic-compact h3 {font-size:17px;margin-bottom:5px}
+.scenic-compact p {font-size:14px}
+.scenic-label {display:flex;align-items:center;gap:5px;margin-bottom:5px;font-size:12px;color:var(--green)}
+.scenic-sources {margin-top:12px;font-size:13px;color:var(--muted)}
+.scenic-sources ul {margin:0;padding:0;list-style:none}
+.scenic-sources a {display:inline-block;padding-block:5px;color:var(--gold);line-height:1.6;text-decoration:underline;text-underline-offset:3px}
+.scenic-sources a svg {display:inline;vertical-align:middle;margin-left:3px}
+.scenic-reading summary {width:fit-content;min-height:40px;padding:9px 0;cursor:pointer;color:var(--gold);font-size:14px}
+.scenic-observation {margin-top:8px;border-top:1px solid var(--line)}
+.scenic-compact .scenic-observation {margin:0;border:0}
+.scenic-observation fieldset {min-width:0;border:0;margin:0;padding:0 0 8px}
+.scenic-observation legend {margin-bottom:8px;padding:0;font-size:15px;line-height:1.65}
+.scenic-answers {display:grid;gap:5px}
+.scenic-answers button {display:flex;align-items:center;gap:10px;font-size:14px}
+.scenic-mark {display:grid;place-items:center;flex:none;width:15px;height:15px;border:1px solid currentColor;border-radius:50%}
+.scenic-reading .scenic-feedback {margin:4px 0 0;padding:8px 10px;background:var(--bg-secondary);font-size:14px}
+.scenic-feedback strong {color:var(--gold);margin-inline-end:.5em}
+@media(max-width:670px) {
+  .scenic-picker {gap:4px}
+  .scenic-picker button {padding-inline:8px}
+  .scenic-reading summary {min-height:44px}
+}
+.scenic-overview {margin:0 0 var(--space-4);font-size:14px;line-height:1.75;color:var(--text)}
+.scenic-overview p {margin:0}
+.scenic-overview a {display:inline-flex;align-items:center;gap:3px;min-height:32px;color:var(--gold);font-size:12px;text-underline-offset:3px;text-decoration:underline}

@@ -1,0 +1,4 @@
+.quest-transfer{position:fixed;z-index:200;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 18px}.quest-transfer div,.quest-recovery{display:flex;flex-wrap:wrap;gap:12px}.quest-transfer a,.quest-recovery a,.quest-recovery button{display:inline-flex;align-items:center;color:var(--gold);min-height:48px}.quest-recovery button{background:transparent;border:0}.qq-dialog-cap button{min-width:48px;min-height:48px}
+
+.quest-transfer[popover]{inset:auto auto max(18px,env(safe-area-inset-bottom)) 50%;margin:0}
+.quest-loading-help{visibility:hidden;animation:quest-show-recovery 0s 8s forwards}.quest-loading-title{animation:quest-hide-loading 0s 8s forwards}@keyframes quest-show-recovery{to{visibility:visible}}@keyframes quest-hide-loading{to{visibility:hidden}}

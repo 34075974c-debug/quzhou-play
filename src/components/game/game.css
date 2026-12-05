@@ -1,0 +1,243 @@
+.game-screen {
+  --frame: min(100% - 2 * clamp(20px, 5.2vw, 88px), 1360px);
+  min-height: 100svh;
+  color: var(--text);
+  background: radial-gradient(ellipse at 85% 10%, #29332a55, transparent 55%), var(--bg);
+  padding-bottom: var(--space-8);
+}
+.game-screen.character-ranger {background:radial-gradient(ellipse at 60% 35%,#59444544,transparent 60%),var(--bg)}
+.game-screen.character-seeker {background:radial-gradient(ellipse at 70% 35%,#68513744,transparent 60%),var(--bg)}
+.game-top, .game-frame {width: var(--frame); margin-inline: auto;}
+.game-top {display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding-block:var(--space-6);border-bottom:1px solid var(--line)}
+.game-top .qq-brand {display:flex;align-items:center;gap:10px;color:var(--text)}
+.game-top .qq-brand>svg {color:var(--gold)}
+.game-top .qq-brand>span {display:grid;gap:3px}
+.game-top .qq-brand strong {font-family:var(--font-serif);font-size:22px;font-weight:600;letter-spacing:.045em}
+.game-top .qq-brand i {font-size:14px;color:var(--gold);font-style:normal}
+.game-top-right {display:flex;align-items:center;gap:var(--space-4);font-size:13px;color:var(--muted)}
+.game-top-right b {font-weight:400;color:var(--line);margin-inline:8px}
+.game-demo-tag {border:1px solid var(--line);padding:4px 7px;font-size:9px;letter-spacing:.14em;color:var(--green)}
+.game-frame {padding-top:var(--space-8);animation:game-arrive var(--motion-page) ease-out both;}
+.game-back {display:inline-flex;align-items:center;gap:4px;min-height:var(--target-size);font-size:13px;color:var(--muted);margin-bottom:var(--space-4)}
+.game-back:hover,.game-inline:hover {color:var(--text)}
+.game-title h1 {font-family:var(--font-serif);font-size:clamp(34px,4vw,60px);font-weight:500;letter-spacing:.045em;line-height:1.19;margin:12px 0}
+.game-title p,.game-role-info p,.game-fieldnotes p,.journal-mission p,.journal-npc p,.badge-detail p {margin:0;color:var(--muted);line-height:1.85;font-size:14px}
+.game-kicker,.role-caption small,.badge-caption small {display:flex;align-items:center;gap:12px;font:500 10px/1.6 var(--font-sans);letter-spacing:.2em;color:var(--gold)}
+.game-kicker i {width:34px;height:1px;background:var(--gold)}
+.game-role-grid,.badge-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-block:var(--space-8)}
+.game-role {position:relative;min-width:0;height:clamp(290px,38vh,470px);overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);text-align:left;padding:0}
+.game-role img {object-fit:cover;object-position:50% 20%;transition:transform .55s ease,filter .45s;filter:saturate(.7) brightness(.83)}
+.game-role:hover img,.game-role.is-picked img {filter:none;transform:scale(1.024)}
+.game-role:after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 37%,#080d0b30 50%,#080d0bd9);pointer-events:none}
+.game-role.is-picked {border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.role-check {position:absolute;top:16px;right:16px;z-index:1;width:23px;height:23px;display:grid;place-items:center;border:1px solid #d5d6bc80;border-radius:50%;background:#18211ab0}
+.is-picked .role-check {background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.role-caption,.badge-caption {display:grid;gap:6px}
+.role-caption {position:absolute;z-index:1;inset:auto 0 0;padding:var(--space-4) var(--space-6);background:linear-gradient(0deg,#101810f5,#101810df);border-top:1px solid #b7b08d33}
+.role-caption strong,.badge-caption strong,.game-fieldnotes h2 {font-family:var(--font-serif);font-size:clamp(24px,2.2vw,36px);letter-spacing:.065em;font-weight:500}
+.role-caption small {color:#ead1a4;font-size:11px;letter-spacing:.12em}
+.role-caption>span {font-size:12px;color:#ddd9c9;letter-spacing:.12em}
+.game-role-info {display:flex;align-items:center;gap:var(--space-6);border-block:1px solid var(--line);padding:var(--space-6) 0}
+.game-role-info>svg {flex:none;color:var(--gold)}
+.game-role-info>div {flex:1}
+.game-role-info b {font-size:16px;font-family:var(--font-serif)}
+.game-role-info p {margin-top:4px}
+.game-cta,.game-inline {display:inline-flex;align-items:center;justify-content:center;gap:var(--space-3);font-weight:500}
+.game-cta {flex:none;min-height:48px;padding:0 28px;background:var(--gold);color:var(--bg);border:1px solid var(--gold);border-radius:var(--radius-sm);transition:filter var(--motion-fast),transform var(--motion-fast)}
+.game-cta:hover {filter:brightness(1.09)}
+.game-cta:active {transform:translateY(1px)}
+.game-inline {min-height:var(--target-size);background:none;border:0;border-bottom:1px solid #c8a66a55;color:var(--gold);padding:6px 0;font-size:13px}
+.game-heading-row {display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);margin-bottom:var(--space-8)}
+.game-inner {padding-top:clamp(28px,4vw,60px)}
+.game-player,.game-hint-person {display:flex;align-items:center;gap:var(--space-3)}
+.game-player small,.game-tally small,.journal-npc small,.journal-mission small,.badge-detail small {font-size:11px;color:var(--muted)}
+.game-player strong,.game-player small,.game-tally small {display:block}
+.game-player strong {font-size:15px;margin-top:5px;font-weight:500}
+.game-player em,.game-tally em {font-size:11px;font-style:normal;font-weight:400;color:var(--gold);margin-inline-start:6px}
+.game-progress {margin-left:10px;padding-left:24px;border-left:1px solid var(--line)}
+.game-player .game-progress small {display:flex;align-items:center;gap:6px}
+.game-avatar {width:44px;height:44px;border-radius:50%;border:1px solid #94825f;overflow:hidden;flex:none}
+.game-avatar img {width:100%;height:100%;object-fit:cover;object-position:center 17%}
+.game-atlas {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:1px solid var(--line);background:var(--bg-secondary);border-radius:var(--radius-sm);overflow:hidden}
+.game-map {position:relative;isolation:isolate;min-width:0;width:100%;aspect-ratio:3/2;align-self:center}
+.game-map>img {object-fit:contain}
+.game-map:after {pointer-events:none;content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101a18b0,transparent 18%,transparent 90%,#18221a35);z-index:0}
+.game-map-north,.game-map-note {position:absolute;z-index:1;color:var(--text);text-shadow:0 2px 5px black;pointer-events:none}
+.game-map-north {right:20px;top:20px;display:grid;justify-items:center;gap:3px;font-size:9px;letter-spacing:.1em}
+.game-map-note {bottom:12px;left:12px;font-size:11px;letter-spacing:.06em;background:#152019e8;padding:3px 7px;border-radius:var(--radius-sm)}
+.game-pin {position:absolute;transform:translate(-50%,-50%);z-index:2;display:grid;place-items:center;width:var(--target-size);height:var(--target-size);padding:0;background:transparent;border:0;border-radius:50%}
+.game-pin span {display:grid;place-items:center;width:32px;height:32px;color:var(--text);background:#202b23ed;border:1px solid #ddd1b2;border-radius:50%}
+.game-pin b {position:absolute;top:calc(50% + 18px);font-size:12px;font-weight:500;padding:2px 6px;white-space:nowrap;background:#14211aeb;color:var(--text);border:1px solid #a29b7e;border-radius:2px}
+.game-pin.active span,.game-pin:hover span {background:var(--gold);color:var(--bg);box-shadow:0 0 0 5px #c8a66a40}
+.game-fieldnotes {align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:clamp(18px,2.25vw,36px);border-left:1px solid var(--line)}
+.atlas-mission {margin-block:var(--space-4);padding:clamp(16px,3vw,40px);background:var(--bg-secondary);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.atlas-mission > * {max-width:54rem;margin-inline:auto}
+.atlas-mission .station-start h2 {margin:6px 0 14px;font:500 clamp(24px,2.4vw,36px)/1.35 var(--font-serif)}
+.game-note-label {display:flex;align-items:center;gap:9px;color:var(--green);font-size:11px;letter-spacing:.12em;margin-bottom:var(--space-6)}
+.game-fieldnotes .game-kicker {letter-spacing:.12em}
+.game-fieldnotes h2 {margin:5px 0 12px}
+.game-fieldnotes>.game-inline {margin-top:16px}
+.game-npc-hint {border-top:1px solid var(--line);margin-top:var(--space-6);padding-top:var(--space-6)}
+.game-npc-hint .game-note-label {margin-bottom:12px}
+.game-hint-person {margin-bottom:10px}
+.game-hint-person strong {font-size:15px;font-weight:500}
+.game-hint-person .game-avatar {width:34px;height:34px}
+.game-npc-hint p {font-size:13px}
+.game-npc-hint .game-inline {margin-top:10px}
+.game-nav {display:flex;justify-content:center;align-items:center;border-block:1px solid var(--line);margin-top:var(--space-6);padding:6px 0}
+.game-nav a,.game-nav button {min-height:45px;display:flex;align-items:center;justify-content:center;gap:9px;min-width:min(22%,130px);font-size:13px;letter-spacing:.08em;background:none;color:var(--muted);border:0}
+.game-nav a svg,.game-nav button svg {width:17px;height:17px}
+.game-nav [aria-current=page],.game-nav a:hover,.game-nav button:hover {color:var(--gold)}
+.journal-tabs {display:flex;gap:5px;border-bottom:1px solid var(--line);margin:12px 0 20px}
+.journal-tabs button {border:0;border-bottom:1px solid transparent;background:none;color:var(--muted);min-height:44px;padding-inline:10px;flex:1;font-size:13px;white-space:nowrap}
+.journal-tabs button[aria-pressed=true] {border-color:var(--gold);color:var(--gold)}
+.journal-npc {display:grid;grid-template-columns:35% 1fr;align-items:center;gap:20px}
+.journal-portrait {position:relative;aspect-ratio:1/1.75;border:1px solid var(--line);overflow:hidden}
+.journal-portrait img {object-fit:cover;object-position:top}
+.journal-npc h3,.journal-mission h3 {font-family:var(--font-serif);font-size:23px;font-weight:500;margin:8px 0}
+.journal-mission small,.badge-detail small {display:flex;align-items:center;gap:5px}
+.journal-mission .journal-hint {padding:10px 14px;border-left:1px solid var(--gold);background:#8c9a780d;margin:15px 0 6px}
+.game-tally {text-align:right}
+.game-tally b {font-family:var(--font-serif);font-size:32px;font-weight:500}
+.game-tally em {font-family:var(--font-sans);font-size:15px;color:var(--muted)}
+.game-tally small {margin-top:4px}
+.badge-grid {margin:0}
+.badge-preview {display:flex;align-items:center;gap:var(--space-2);width:fit-content;min-height:var(--target-size);margin:0 0 var(--space-3);cursor:pointer;font-size:var(--type-small);color:var(--text)}
+.badge-preview input {width:18px;height:18px;accent-color:var(--gold)}
+.badge-card.is-collected {border-color:var(--gold);background:radial-gradient(ellipse at 50% 40%,#75633e65,transparent 70%),var(--bg-secondary)}
+.is-collected .badge-lock,.badge-detail.is-collected small {color:#e4c990}
+.is-locked .game-medal {filter:grayscale(.88) brightness(.8) drop-shadow(0 12px 10px #0005)}
+.badge-card {position:relative;padding:var(--space-6);border:1px solid var(--line);text-align:center;background:radial-gradient(ellipse at 50% 40%,#37443670,transparent 60%),var(--bg-secondary);border-radius:var(--radius-sm);transition:border-color var(--motion-fast)}
+.badge-card:hover {border-color:var(--gold)}
+.badge-lock,.badge-link {display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.badge-lock {justify-content:flex-end}
+.badge-art {display:flex;justify-content:center;padding:clamp(20px,3vw,48px) 0}
+.game-medal {width:min(70%,210px);aspect-ratio:1;color:#c0ac84;filter:drop-shadow(0 12px 10px #0005)}
+.badge-caption {justify-items:center;gap:6px}
+.badge-caption small {color:var(--green);font-size:9px}
+.badge-caption strong {font-size:clamp(21px,2vw,30px)}
+.badge-link {border-top:1px solid var(--line);margin-top:var(--space-6);padding-top:var(--space-4);justify-content:space-between}
+.badge-detail {text-align:center}
+.badge-detail .game-medal {width:180px;animation:medal-show 1s ease-out both}
+.badge-detail strong {margin-top:18px;display:block;font-size:13px}
+.badge-detail small {justify-content:center;margin-top:14px;color:var(--gold)}
+@keyframes game-arrive {from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:none}}
+@keyframes medal-show {from {opacity:.4;transform:rotate(-7deg) scale(.94)} to {opacity:1;transform:none}}
+@media(max-width:850px) {
+ .game-atlas {grid-template-columns:1fr}
+ .game-fieldnotes {border-left:0;border-top:1px solid var(--line)}
+ .game-npc-hint {margin-top:18px;padding-top:18px}
+ .game-note-label {margin-bottom:12px}
+}
+@media(max-width:640px) {
+ .game-screen {--frame:calc(100% - 32px);padding-bottom:18px}
+ .game-top {padding:16px 0}
+ .game-top .qq-brand svg {width:35px;height:35px}
+ .game-top .qq-brand strong {font-size:17px}
+ .game-top-right>span:first-child {display:none}
+ .game-frame {padding-top:24px}
+ .game-title h1 {font-size:33px}
+ .game-title p {font-size:13px}
+ .game-role-grid {gap:6px;margin-block:24px}
+ .game-role {height:clamp(220px,52vw,320px)}
+ .game-role .role-caption {padding:9px 7px;gap:4px}
+ .role-caption strong {font-size:20px;letter-spacing:.02em}
+ .role-caption>span {font-size:11px;letter-spacing:.03em}
+ .role-caption small {font-size:11px;letter-spacing:.015em;line-height:1.35}
+ .role-check {top:7px;right:7px;width:18px;height:18px}
+ .game-role-info {flex-wrap:wrap;gap:12px;padding:18px 0}
+ .game-role-info .game-cta {width:100%;margin-top:4px}
+ .game-heading-row {align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+ .game-player {width:100%;border-top:1px solid var(--line);padding-top:14px;margin-top:5px}
+ .game-progress {margin-left:auto}
+ .game-map-note {bottom:6px;left:6px}
+ .game-map-north {top:9px;right:10px}
+ .game-map-north svg {width:19px;height:19px}
+ .game-pin span {width:26px;height:26px}
+ .game-pin b {top:calc(50% + 15px);font-size:11px}
+ .game-nav {position:sticky;bottom:0;z-index:3;background:var(--bg-secondary);margin-top:16px;justify-content:space-evenly;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ .game-nav a,.game-nav button {font-size:11px;flex-direction:column;gap:3px}
+ .game-collection .game-heading-row {align-items:center;justify-content:space-between}
+ .game-tally b {font-size:24px}
+ .badge-grid {grid-template-columns:1fr;gap:10px}
+ .badge-card {display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:12px;padding:12px;text-align:left}
+ .badge-art {padding:0;grid-row:1/3;grid-column:1}
+ .badge-art .game-medal {width:100%}
+ .badge-caption {grid-row:1;grid-column:2;align-self:end;justify-items:start;gap:3px}
+ .badge-caption strong {font-size:21px}
+ .badge-lock {grid-row:2;grid-column:2;justify-content:start;align-self:start}
+ .badge-link {grid-row:1/3;grid-column:3;margin:0;padding:0;border:0;font-size:0;gap:0}
+ .badge-link svg {width:17px;height:17px}
+ .journal-npc {gap:14px}
+}
+
+.game-state {padding-block:15svh;max-width:58rem;}
+.game-state h1,.quest-ending h2,.quest-ledger h2 {font-family:var(--font-display);font-weight:500}
+.game-state p,.quest-summary,.quest-ending p,.quest-ledger li,.quest-chat-log p {color:var(--muted);line-height:1.75}
+.game-feedback {font-size:var(--type-small);color:var(--text);border-left:2px solid var(--gold);padding-left:var(--space-3)}
+.quest-story {margin:0 0 var(--space-3)}
+.quest-form,.quest-options,.quest-chat-form,.quest-chat-form label {display:grid;gap:var(--space-3)}
+.quest-form,.quest-outcome,.quest-narrative {margin-top:var(--space-4)}
+.quest-form fieldset {border:0;margin:0;padding:0;min-width:0}
+.quest-form legend {font:500 var(--type-body)/1.6 var(--font-display);padding:0}
+.quest-form small,.quest-form fieldset>small {display:block;font-size:12px;line-height:1.65;color:var(--muted)}
+.quest-options {gap:var(--space-2);margin-top:var(--space-3)}
+.quest-options button,.quest-form input,.quest-chat-form textarea {
+  display:flex;align-items:center;gap:var(--space-2);width:100%;text-align:left;
+  min-height:var(--target-size);padding:10px 12px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm)
+}
+.quest-options button[aria-pressed=true] {border-color:var(--gold);background:var(--panel)}
+.quest-options button span {min-width:1.2em;color:var(--gold);display:inline-grid;place-items:center}
+.quest-form summary,.quest-story summary {display:list-item;align-content:center;min-height:var(--target-size);cursor:pointer;color:var(--gold);font-size:var(--type-small)}
+.quest-form button:disabled,.quest-chat-form button:disabled {opacity:.6}
+.quest-outcome {padding:var(--space-4);background:var(--bg);border-left:2px solid var(--gold)}
+.quest-outcome strong,.quest-finished {display:flex;align-items:center;gap:var(--space-2);color:var(--gold)}
+.quest-chat-log {max-height:min(210px,28svh);overflow-y:auto;overscroll-behavior:contain}
+.quest-chat-line {border-left:1px solid var(--green);padding:0 12px;margin:14px 0}
+.quest-chat-line b,.quest-chat-form label {font-size:var(--type-small);color:var(--muted)}
+.quest-chat-line p {color:var(--text);margin:4px 0;white-space:pre-wrap}
+.quest-chat-line.is-player {margin-left:20px;border-color:var(--gold)}
+.quest-chat-form {margin-top:var(--space-4)}
+.quest-chat-form textarea {resize:vertical;font-size:16px}
+.quest-ending,.quest-finished {padding:var(--space-6);margin-bottom:var(--space-6);background:var(--bg-secondary);border:1px solid var(--line)}
+.quest-finished {flex-wrap:wrap;justify-content:space-between}
+.quest-finished span {font-size:var(--type-small);color:var(--muted)}
+.quest-ending h2 {font-size:clamp(24px,3vw,42px);margin:6px 0}
+.quest-ending .game-note-label {margin:0}
+.quest-ledger {margin-top:var(--space-8)}
+.quest-ledger ul {list-style:none;padding:0;}
+.quest-ledger li {display:flex;justify-content:space-between;gap:var(--space-4);padding-block:var(--space-2);border-bottom:1px solid var(--line)}
+.quest-ledger a {display:inline-flex;align-items:center;min-height:var(--target-size);color:var(--text)}
+.quest-ledger span {align-self:center}
+.game-top-right {min-width:0}.game-top-right .game-demo-tag {letter-spacing:.04em;white-space:nowrap;font-size:11px}
+@media(max-width:650px){.quest-ending,.quest-finished {padding:var(--space-4)}}
+.quest-start {display:flex;margin-top:var(--space-4)}
+.quest-narrative {line-height:1.8;color:var(--muted)}
+.quest-clues {margin-block:var(--space-4);padding:var(--space-4);border-left:2px solid var(--gold);background:var(--bg-secondary);overflow-wrap:anywhere}
+.quest-clues:focus-visible {outline:1px solid var(--gold);outline-offset:3px}
+.quest-clues h3 {display:flex;align-items:center;gap:8px;margin:0 0 6px;font:600 14px/1.5 var(--font-display);color:var(--gold)}
+.quest-clues p {margin:0;font-size:14px;line-height:1.7;color:var(--text);white-space:pre-line}
+.quest-clues ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.quest-clues li {display:grid;align-content:start;gap:3px;padding:8px 10px;border:1px solid var(--line);background:var(--bg)}
+.quest-clues li strong {color:var(--gold);font:500 14px/1.5 var(--font-serif)}
+.quest-clues li span {color:var(--text);font-size:14px;line-height:1.5}
+.quest-form>.quest-clues {margin:0}
+.game-feedback .game-inline {display:flex}
+.quest-clues .timeline-input {grid-template-columns:minmax(0,1fr)}
+.quest-clues .timeline-input li {display:block;padding:0;border:0;background:transparent}
+.timeline-input button {position:relative;display:flex;flex-wrap:wrap;align-items:baseline;align-content:center;gap:2px 16px;width:100%;min-height:58px;padding:10px 32px 10px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);text-align:left;cursor:pointer}
+.timeline-input button strong {flex:0 0 10rem}
+.timeline-input button span {flex:1 1 15rem;min-width:0}
+.timeline-input button:hover,.timeline-input button:focus-visible {border-color:var(--gold)}
+.timeline-input button[aria-pressed=true] {border-color:var(--gold);background:var(--panel)}
+.timeline-input button b {position:absolute;top:7px;right:7px;min-width:1.3em;text-align:center;font-size:12px;color:var(--bg);background:var(--gold);border-radius:50%}
+.quest-clues .timeline-selection {margin:8px 0 0;font-size:13px;color:var(--gold)}
+.mission-help-actions {display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.mission-help-actions .game-inline {min-height:40px}
+.mission-coach .game-feedback {margin:0 0 6px}
+.mission-coach .game-feedback strong {color:var(--gold)}
+.mission-coach .game-feedback p {margin:3px 0 0;color:var(--text);line-height:1.65}
+.station-start {scroll-margin-block:16px}
+.journal-task-help {margin-top:16px;padding-left:12px;border-left:2px solid var(--gold)}
+.journal-task-help>strong,.journal-task-help>.game-inline {display:block;width:fit-content}
+.journal-task-help p {margin:6px 0;line-height:1.65}

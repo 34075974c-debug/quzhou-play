@@ -1,0 +1,7 @@
+.ad-login { display:grid; place-items:center; padding:24px; }
+.ad-login .ad-library { width:min(460px,100%); padding:clamp(24px,5vw,46px); margin:0; }
+.ad-login h1 { margin:18px 0 24px; }
+.ad-login form { display:grid; gap:18px; }
+.ad-login p { line-height:1.65; overflow-wrap:anywhere; color:var(--muted); }
+.ad-signout { display:flex; justify-content:flex-end; }
+

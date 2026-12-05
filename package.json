@@ -1,0 +1,36 @@
+{
+  "name": "qu-quest",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "lint": "eslint src --max-warnings=0",
+    "build": "next build --webpack && node scripts/normalize-segments.mjs",
+    "start": "node scripts/serve-preview.mjs",
+    "build:preview": "next build --webpack && node scripts/normalize-segments.mjs",
+    "preview": "node scripts/serve-preview.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/local-game.test.cjs tests/mission-coach.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.552.0",
+    "next": "16.5.0",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.180.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "0.180.0",
+    "autoprefixer": "^10.4.21",
+    "eslint": "9.39.1",
+    "eslint-config-next": "16.5.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "3.4.19",
+    "typescript": "~5.9.3"
+  }
+}

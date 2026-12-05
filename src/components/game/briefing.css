@@ -1,0 +1,18 @@
+.mission-briefing {min-width:0;margin-block:16px;overflow-wrap:anywhere}
+.briefing-story {display:grid;gap:6px}
+.briefing-speaker {display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px}
+.briefing-speaker .game-avatar {width:35px;height:35px}
+.briefing-speaker strong {color:var(--text);font:600 17px/1.4 var(--font-serif)}
+.briefing-speaker > span:last-child:not(.game-avatar) {color:var(--muted);font-size:12px}
+.briefing-story .briefing-direction {margin:0;color:var(--muted);font-size:14px;line-height:1.65;white-space:pre-line}
+.briefing-story blockquote {
+  margin:0;padding:0 0 0 10px;border-left:2px solid var(--green);
+  color:var(--text);font:500 15px/1.7 var(--font-serif);white-space:pre-line;
+}
+.mission-briefing > .quest-clues {margin:10px 0 0}
+.briefing-compact {margin-block:12px}
+.briefing-compact .briefing-story {gap:4px}
+.briefing-compact .briefing-speaker .game-avatar {width:30px;height:30px}
+.journey-step {margin:16px 0 10px;color:var(--gold);font:500 18px/1.5 var(--font-serif);scroll-margin-block:18px}
+.station-journey > .game-cta,.journey-actions {margin-top:18px}
+.journey-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}

@@ -1,0 +1,30 @@
+{
+  "tool": "OpenAI ImageGen（内置工具）",
+  "source": "2026-12-04 为 QU QUEST 第一阶段生成，无第三方参考图",
+  "notes": "使用 Windows 图像编码器将原始横幅按等宽三栏裁切、编码为 JPEG。角色和地图为游戏原创概念演绎。",
+  "assets": [
+    {
+      "files": [
+        "scholar.jpg",
+        "ranger.jpg",
+        "seeker.jpg"
+      ],
+      "prompt": "Use case: stylized-concept. One wide 3:2 original character portrait triptych for a Chinese historic exploration game. Three equal-width edge-to-edge vertical panels with hairline separators at exact thirds. Within each panel a different beautifully drawn waist-up waistcoat adventure character, heads fully visible in upper third. Left: thoughtful youthful Chinese male scholar in muted pale celadon scholar robe, hair in traditional cloth headpiece, hand holding an opened folding fan with calligraphy-free bamboo illustration. Middle: female wandering swordswoman in charcoal aubergine linen robes and wide circular bamboo hat with face visible, sheathed sword carried on back. Right: mature cheerful weathered male treasure hunter, umber jacket and headwrap with brass explorer compass held in hand. Strong distinct silhouettes, faces all attractive and expressive. Same fine museum Chinese gongbi ink linework and mineral paint on weathered parchment, selectively pale gold brushwork, subtle mountain ink wash and architecture behind. Moody low-key dark moss green and teal stone backgrounds for all panels, crisp luminous portraits, expensive editorial historical game key art, no lettering, no text, no symbols, no graphic overlays or labels. Characters individually centered EXACTLY at x=16.67%, 50%, 83.33%. Crop at waist. Elegant highly legible digital painting, not cartoon or anime. Wide landscape format."
+    },
+    {
+      "files": [
+        "guardian.jpg",
+        "weaver.jpg",
+        "traveler.jpg"
+      ],
+      "prompt": "Use case: stylized-concept. Create one wide horizontal 3:2 original triptych illustration for a Chinese Jiangnan folklore adventure. Exactly three equal vertical panels of original folkloric NPC character portraits, centered at x=16.7%, 50%, 83.3% respectively. All share a premium ancient Chinese gongbi ink and mineral pigment on dark aged moss-teal parchment, nuanced delicate brush strokes, generous negative space at top to fit heads. LEFT: a tall wise and calm non-human humanoid ram-like guardian with one and only one central long upward curved horn, deep green layered cloth robes, ancient oxidized bronze amulets. CENTER: an enigmatic faceless figure entirely made of folded flowing white cloth, fluttering gauze folds and long narrow pale sleeves, restrained arched silhouette, serene and interesting not scary. RIGHT: a kind mature upright anthropomorphic duck traveler in ochre traditional linen clothes, carrying a small covered bamboo basket of sesame pastries, subtly amused expression. Detailed museum-grade Chinese ink game concept paintings, waist-up, tasteful, warm lantern edge light, each character framed head to waist, midnight-green background, no text, no letters, no lettering, no signature, no modern or fantasy weapons, no anime, no photo. Boundaries at exact thirds of image, dark flat separate panel backgrounds."
+    },
+    {
+      "files": [
+        "map.jpg"
+      ],
+      "prompt": "Use case: illustration-story. One very detailed landscape 3:2 wide game map painting for a fictionalized Jiangnan ancient Chinese city, artist's interpretation, no labels at all. Bird's-eye oblique isometric hand-painted ink illustration like a Ming-era landscape scroll or a small hand-crafted diorama. A magnificent brick city gate amongst a sinuous old stone city wall in lower left foreground around x=27% y=64%, small pagoda in upper right at x=70% y=35%, old gabled white houses with gray tiled roofs in the middle and lower right at x=77% y=68%, winding old stone lanes link them via a bridge, long fine curving river in upper left and across upper background, misty mountains, willows and pines. Confident fine line drawing and mineral pigments with custom premium antique atlas aesthetic. Color palette nighttime indigo blue-green water, creamy parchment sky haze, muted olive and dark jade forest, warm paper buildings with terracotta roof edges. Scenic and artistic, no user interface, no symbols, no lettering or numerals, no compass, no border, no marked paths, no marker pins, no people. Landscape orientation."
+    }
+  ],
+  "badges": "三枚原创 SVG 徽章由 src/components/game/Medallion.tsx 绘制。"
+}

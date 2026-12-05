@@ -1,0 +1,26 @@
+.stage, .surface, .surface canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage { overflow: hidden; isolation: isolate; background: #101310 url('../../../public/art/mystic-gate-preview.webp') 62% 50% / cover no-repeat; }
+.surface { opacity: 0; transition: opacity 420ms ease; }
+.stage:is([data-scene-state="ready"], [data-scene-state="partial"]) .surface { opacity: 1; }
+.surface canvas { display: block; touch-action: pan-y; }
+.keys, .fallback { position: absolute; z-index: 2; display: flex; gap: 6px; }
+.keys { right: 2%; top: 15%; }
+.keys button { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden; }
+.keys button:focus-visible { clip-path: none; position: static; width: auto; height: auto; }
+.fallback { top: 26%; right: clamp(14px,3vw,56px); flex-direction: column; }
+.keys button, .fallback button { border: 1px solid var(--line,#777461); border-radius: 4px; background: #131b16de; color: #f0ebdd; cursor: pointer; font-size: 12px; letter-spacing: .04em; }
+.keys button:focus-visible, .fallback button { padding: 8px 10px; min-height: 44px; }
+.keys span, .fallback span { margin-right: 7px; color: #c8a66a; font-size: 10px; }
+.picker { display: none; }
+@media(max-width:700px) {
+  .stage { background-position: 66% 50%; } .fallback { top: 20%; }
+  .picker { display: block; position: absolute; z-index: 2; left: 5%; top: 19%; }
+  .picker summary { list-style: none; display: flex; align-items: center; gap: 6px; padding: 7px 12px; min-height: 44px; border: 1px solid #c8c3a64a; border-radius: 24px; background: #131b16e8; color: #f0ebdd; font-size: 13px; cursor: pointer; }
+  .picker summary::-webkit-details-marker { display: none; }
+  .picker[open] summary svg:last-child { transform: rotate(180deg); }
+  .picker div { margin-top: 5px; border: 1px solid #c8c3a64a; background: #141c18f2; border-radius: 4px; }
+  .picker button { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; margin: 0; padding: 8px 12px; border: 0; background: transparent; color: #f0ebdd; font-size: 13px; }
+  .picker button span { color: #c8a66a; font-size: 10px; }
+  .picker button + button { border-top: 1px solid #c8c3a625; }
+}
+@media(prefers-reduced-motion:reduce) { .surface { transition: none; } }
