@@ -3,8 +3,8 @@ import {sitePath} from "@/lib/site-path";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import {useCallback,useEffect,useRef,useState} from "react";
-import {beginNavigation} from "@/components/ui/QuestNavigation";
-import {useRouter} from "next/navigation";
+import {preload} from "react-dom";
+import gatePreview from "../../../public/art/mystic-gate-preview.webp";
 import {AudioLines,BookOpen,Box,Check,Compass,Eye,Focus,Footprints,Landmark,MapPin,Menu,MessageCircle,PanelsTopLeft,ScrollText,Sparkle,VolumeX,X} from "lucide-react";
 import Brand from "@/components/ui/Brand";
 import {useVisitor} from "@/components/game/VisitorContext";
@@ -32,10 +32,11 @@ const steps=[
 
 export default function GateEntrance({initialGuide}:{initialGuide?:string}){
   const {base,game,session}=useVisitor();
+  preload(gatePreview.src,{as:"image",fetchPriority:"high"});
   const hasGuide=isShuitingmenGame(game);
   const [guide,setGuide]=useState<string|null>(initialGuide==="1" ? "ancient-wall" : initialGuide && getShuitingmenGuide(initialGuide) ? initialGuide : null);
   const navigation=[["秘境首页",base],["探索地图",base+"/explore"],["徽章收藏",base+"/collection"]];
-  const router=useRouter(), goTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const [loadScene,setLoadScene]=useState(false);
   const audio=useRef<AudioContext|null>(null);
   const [ambient,setAmbient]=useState(false),[audioError,setAudioError]=useState(false);
   const [state,setState]=useState<SceneState>("loading"),[progress,setProgress]=useState<number|undefined>();
@@ -48,9 +49,21 @@ export default function GateEntrance({initialGuide}:{initialGuide?:string}){
   const landmarkGuide=isGateLandmark && hasGuide ? shuitingmenGuides["ancient-wall"] : undefined;
   const [material,setMaterial]=useState(false);
   const status=useCallback((s:SceneState,p?:number)=>{setState(s);setProgress(p)},[]);
-  useEffect(()=>{router.prefetch(base+"/character");return ()=>{if(goTimer.current)clearTimeout(goTimer.current);if(audio.current)void audio.current.close().catch(()=>{})}},[router,base]);
+  useEffect(()=>{
+    const reveal=()=>setLoadScene(true);
+    let cancel:()=>void;
+    if(typeof window.requestIdleCallback==="function"){
+      const id=window.requestIdleCallback(reveal,{timeout:1500});
+      cancel=()=>window.cancelIdleCallback(id);
+    }else{
+      const id=window.setTimeout(reveal,150);
+      cancel=()=>window.clearTimeout(id);
+    }
+    const restoreEntrance=()=>setEntering(false);
+    window.addEventListener("pageshow",restoreEntrance);
+    return ()=>{cancel();window.removeEventListener("pageshow",restoreEntrance);if(audio.current)void audio.current.close().catch(()=>{});};
+  },[]);
   useEffect(()=>{function escape(e:KeyboardEvent){if(e.key==="Escape" && !document.querySelector("dialog[open]")){setHidden(false);setMenu(false)}}window.addEventListener("keydown",escape);return()=>window.removeEventListener("keydown",escape)},[]);
-  function enter(){if(entering)return;setPlace(null);setHow(false);setEntering(true);const target=base+(session?"/explore":"/character");goTimer.current=setTimeout(()=>{beginNavigation(target);router.push(target);},matchMedia("(prefers-reduced-motion: reduce)").matches?20:1150)}
   async function toggleAudio(){
     if(audio.current){const ctx=audio.current;audio.current=null;setAmbient(false);await ctx.close().catch(()=>{});return}
     try{
@@ -64,18 +77,18 @@ export default function GateEntrance({initialGuide}:{initialGuide?:string}){
     }catch{const ctx=audio.current;audio.current=null;if(ctx)await ctx.close().catch(()=>{});setAudioError(true);setAmbient(false)}
   }
   return <main data-quest-route={base} data-landmark={place ?? undefined} className={["qq-entrance",hidden?"qq-inspect":"",entering?"qq-entering":""].join(" ")}>
-    <div className="qq-art" aria-label="水亭门数字艺术场景"><Scene entering={entering} materialView={hidden && material} active={place} onSelect={setPlace} onStatus={status} poster={sitePath("/art/mystic-gate.webp")}/></div>
+    <div className="qq-art" aria-label="水亭门数字艺术场景">{loadScene && <Scene entering={entering} materialView={hidden && material} active={place} onSelect={setPlace} onStatus={status} poster={sitePath("/art/mystic-gate.webp")}/>}</div>
     <div className="qq-shade" aria-hidden="true"/>
-    <header className="qq-header"><Brand href={base}/><nav aria-label="游客导航">{navigation.map(([name,href],i)=><Link key={href} aria-current={i===0?"page":undefined} href={href}>{name}</Link>)}</nav>
-      <div className="qq-tools">{hasGuide && <button type="button" onClick={()=>setHow(true)} title="了解玩法" aria-label="了解玩法"><BookOpen size={17}/><span className="qq-help-caption">了解玩法</span></button>}<button onClick={toggleAudio} type="button" title={ambient?"关闭环境音":"开启环境音"} aria-label={ambient?"关闭环境音":"开启环境音"} aria-pressed={ambient}>{ambient?<AudioLines size={18}/>:<VolumeX size={18}/>}</button><span className="qq-rule"/><Link href="/admin"><PanelsTopLeft size={16}/> <span>创作台</span></Link><button className="qq-menu-btn" aria-label={menu?"收起导航":"展开导航"} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div>
+    <header className="qq-header"><Brand href={base}/><nav aria-label="游客导航">{navigation.map(([name,href],i)=><Link key={href} prefetch={false} aria-current={i===0?"page":undefined} href={href}>{name}</Link>)}</nav>
+      <div className="qq-tools">{hasGuide && <button type="button" onClick={()=>setHow(true)} title="了解玩法" aria-label="了解玩法"><BookOpen size={17}/><span className="qq-help-caption">了解玩法</span></button>}<button onClick={toggleAudio} type="button" title={ambient?"关闭环境音":"开启环境音"} aria-label={ambient?"关闭环境音":"开启环境音"} aria-pressed={ambient}>{ambient?<AudioLines size={18}/>:<VolumeX size={18}/>}</button><span className="qq-rule"/><Link prefetch={false} href="/admin"><PanelsTopLeft size={16}/> <span>创作台</span></Link><button className="qq-menu-btn" aria-label={menu?"收起导航":"展开导航"} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div>
     </header>
-    {menu&&<nav className="qq-menu" aria-label="移动导航">{navigation.map(([n,h])=><Link key={h} href={h} onClick={()=>setMenu(false)}>{n}</Link>)}<Link href="/admin">创作工作台</Link></nav>}
+    {menu&&<nav className="qq-menu" aria-label="移动导航">{navigation.map(([n,h])=><Link key={h} href={h} onClick={()=>setMenu(false)}>{n}</Link>)}<Link prefetch={false} href="/admin">创作工作台</Link></nav>}
     <section className="qq-intro" aria-label={game.game.title+"游戏入口"}>
       <div className="qq-chapter"><span className="qq-line-diamond"/> <span>THE MYSTIC GATE</span><span className="qq-game-length">{game.game.estimated_minutes} 分钟 · {game.missions.length} 项任务</span></div>
       <div className="qq-city">衢州古城<span className="qq-redseal" aria-hidden="true">衢<br/>境</span></div>
       <h1>{game.game.title.replace(/^衢州古城[：:· ]+/, "")}</h1>
       <p className="qq-tagline">{game.game.subtitle}</p>
-      <div className="qq-actions"><button className="qq-primary" onClick={enter} disabled={entering}><Compass size={21} strokeWidth={1.4}/>{entering?"正穿过城门":session?"继续探索":"开启探索"}</button>{hasGuide ? <button type="button" className="qq-secondary" onClick={()=>setGuide("ancient-wall")}><MapPin size={18} strokeWidth={1.4}/>景区导览</button> : <button className="qq-secondary" onClick={()=>setHow(true)}><BookOpen size={18} strokeWidth={1.4}/>了解玩法</button>}</div>
+      <div className="qq-actions"><a className="qq-primary" href={sitePath(base+(session?"/explore/":"/character/"))} onClick={event=>{if(!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey)setEntering(true);}}><Compass size={21} strokeWidth={1.4}/>{entering?"正穿过城门":session?"继续探索":"开启探索"}</a>{hasGuide ? <button type="button" className="qq-secondary" onClick={()=>setGuide("ancient-wall")}><MapPin size={18} strokeWidth={1.4}/>景区导览</button> : <button className="qq-secondary" onClick={()=>setHow(true)}><BookOpen size={18} strokeWidth={1.4}/>了解玩法</button>}</div>
     </section>
     <div className="qq-look">{hidden && state==="ready" && <button onClick={()=>setMaterial(v=>!v)} aria-label={material?"切换至艺术场景":"查看模型材质"} aria-pressed={material}><Box size={17}/><span>{material?"艺术场景":"模型材质"}</span></button>}<button title={hidden?"显示界面":"观景模式"} aria-label={hidden?"显示界面":"观景模式"} aria-pressed={hidden} onClick={()=>{setHidden(!hidden);setMenu(false)}}>{hidden?<Eye size={17}/>:<Focus size={17}/>}<span>{hidden?"返回界面":"观景模式"}</span></button></div>
     <footer className="qq-footer"><div className="qq-place"><MapPin size={16}/><b>浙江 · 衢州</b><span/>水亭门历史文化街区</div><div className="qq-credit"><i/>数字艺术场景 <span>DIGITAL ARTISTIC INTERPRETATION</span></div></footer>
