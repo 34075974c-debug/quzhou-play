@@ -1,0 +1,22 @@
+.atlas3d{min-width:0;display:grid;gap:12px;background:#e8dfc9}
+.atlas3d-stage{position:relative;isolation:isolate;min-width:0;width:100%;height:clamp(390px,52vw,650px);overflow:hidden;background:linear-gradient(180deg,#b8dce8 0%,#e6e4d0 65%,#9bbd91 100%);touch-action:pan-y}
+.atlas3d-stage canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+.atlas3d-brand{position:absolute;z-index:2;top:18px;left:20px;display:grid;gap:5px;pointer-events:none;color:#34473b;text-shadow:0 1px 0 #fff9}
+.atlas3d-brand span{font:600 9px/1.4 var(--font-sans);letter-spacing:.2em;color:#8a6a3c}
+.atlas3d-brand strong{font:600 clamp(18px,2vw,25px)/1.3 var(--font-serif);letter-spacing:.08em}
+.atlas3d-pin{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;transform:translate(-50%,-50%);padding:7px 12px 7px 7px;border:1px solid #d6b878;border-radius:999px;background:linear-gradient(180deg,#fff8e7,#ead7ad);color:#4c3c26;box-shadow:0 4px 12px #4a3a2540, inset 0 1px #fff;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.atlas3d-pin:hover,.atlas3d-pin.is-active{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 7px 18px #4a3a2555,0 0 0 3px #e8c77b66}
+.atlas3d-pin:disabled{cursor:not-allowed;filter:grayscale(.8);opacity:.8}
+.atlas3d-pin-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(145deg,#e9c779,#a96e32);color:#fff9e9;font:700 11px var(--font-sans);box-shadow:inset 0 1px #fff8}
+.atlas3d-pin b{font:600 12px/1.2 var(--font-serif)}
+.atlas3d-pin[data-status=completed] .atlas3d-pin-icon{background:linear-gradient(145deg,#d9bb72,#8e6a35)}
+.atlas3d-pin[data-status=locked]{opacity:.62}
+.atlas3d-caption{position:absolute;z-index:2;left:20px;bottom:16px;display:flex;align-items:center;gap:9px;color:#fff8e8;text-shadow:0 1px 4px #273d32;font-size:11px;pointer-events:none}
+.atlas3d-caption span{font:600 9px var(--font-sans);letter-spacing:.16em}
+.atlas3d-caption i{width:24px;height:1px;background:#f5d89a}
+.atlas3d-legend{display:flex;flex-wrap:wrap;gap:16px;padding:0 18px 12px;color:#66583e;font-size:11px}
+.atlas3d-legend span{display:flex;align-items:center;gap:6px}
+.atlas3d-legend i{width:8px;height:8px;border-radius:50%;background:#c69a4d}
+.atlas3d-legend i.is-done{background:#668d65}.atlas3d-legend i.is-locked{background:#9b9b91}
+@media(max-width:850px){.atlas3d-stage{height:clamp(360px,76vw,520px)}}
+@media(max-width:640px){.atlas3d-stage{height:430px}.atlas3d-brand{top:12px;left:12px}.atlas3d-pin{gap:5px;padding:5px 8px 5px 5px}.atlas3d-pin-icon{width:24px;height:24px}.atlas3d-pin b{font-size:10px}.atlas3d-caption{left:12px;bottom:12px;font-size:10px}.atlas3d-legend{padding-inline:10px;gap:12px}}
